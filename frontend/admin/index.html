@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clinic Inbox</title>
+    <style>
+      body { margin: 0; font-family: Arial, sans-serif; }
+      .layout { display: grid; grid-template-columns: 320px 1fr; height: 100vh; }
+      .left { border-right: 1px solid #ddd; overflow-y: auto; }
+      .item { padding: 10px; border-bottom: 1px solid #efefef; cursor: pointer; }
+      .active { background: #f3f4f6; }
+      .unread { color: #dc2626; font-weight: 700; }
+      .right { display: flex; flex-direction: column; }
+      .thread { flex: 1; overflow-y: auto; padding: 10px; background: #fafafa; }
+      .row { margin: 8px 0; display: flex; }
+      .patient { justify-content: flex-start; }
+      .admin { justify-content: flex-end; }
+      .bubble { max-width: 75%; padding: 8px 12px; border-radius: 10px; }
+      .patient .bubble { background: #e5e7eb; }
+      .admin .bubble { background: #10b981; color: white; }
+      .composer { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #ddd; }
+      input { flex: 1; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="left" id="list"></aside>
+      <section class="right">
+        <div class="thread" id="thread"></div>
+        <div class="composer">
+          <input id="msg" placeholder="Reply to patient" />
+          <button id="send">Send</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./clinic-inbox.js"></script>
+  </body>
+</html>
